@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single-Digit Addition Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+            color: #666;
+        }
+        
+        .question {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 30px 0;
+            color: #333;
+        }
+        
+        .timer-container {
+            margin: 20px 0;
+        }
+        
+        .timer {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .timer-bar {
+            width: 100%;
+            height: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .timer-progress {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+        
+        .input-container {
+            margin: 30px 0;
+        }
+        
+        #answerInput {
+            font-size: 2em;
+            width: 150px;
+            text-align: center;
+            padding: 15px;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #answerInput:focus {
+            border-color: #667eea;
+        }
+        
+        .buttons {
+            margin: 20px 0;
+        }
+        
+        button {
+            font-size: 1.2em;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        #submitBtn {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        #submitBtn:hover:not(:disabled) {
+            background: #45a049;
+        }
+        
+        #clearBtn {
+            background: #ff9800;
+            color: white;
+        }
+        
+        #clearBtn:hover:not(:disabled) {
+            background: #e68900;
+        }
+        
+        #newGameBtn {
+            background: #2196F3;
+            color: white;
+        }
+        
+        #newGameBtn:hover {
+            background: #1976D2;
+        }
+        
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .feedback {
+            font-size: 1.3em;
+            margin: 20px 0;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin: 8px 0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Single-Digit Addition Game</h1>
+        
+        <div class="stats">
+            <div class="score">Score: <span id="score">0</span>/<span id="totalQuestions">0</span></div>
+            <div class="avg-time">Avg Time: <span id="avgTime">0.00</span>s</div>
+        </div>
+        
+        <div class="question" id="question">What is 0 + 0?</div>
+        
+        <div class="timer-container">
+            <div class="timer" id="timer">Time: 5.0s</div>
+            <div class="timer-bar">
+                <div class="timer-progress" id="timerProgress"></div>
+            </div>
+        </div>
+        
+        <div class="input-container">
+            <input type="text" id="answerInput" maxlength="2" placeholder="?" autofocus>
+        </div>
+        
+        <div class="buttons">
+            <button id="submitBtn">Submit (Enter)</button>
+            <button id="clearBtn">Clear (Delete)</button>
+            <button id="newGameBtn">New Game</button>
+        </div>
+        
+        <div class="feedback" id="feedback"></div>
+        
+        <div class="instructions">
+            <h3>How to Play:</h3>
+            <ul>
+                <li>Type your answer using number keys</li>
+                <li>Press Enter to submit your answer</li>
+                <li>Press Delete to clear your answer</li>
+                <li>You have 5 seconds to answer each question</li>
+                <li>Try to answer as quickly and accurately as possible!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
